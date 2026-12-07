@@ -2,605 +2,782 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Harsh Shukla | Portfolio</title>
+  <title>Harsh Shukla — Software &amp; Web Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Harsh Shukla, a final-year B.Tech student and aspiring software developer building responsive web applications, TypeScript projects, and clean user interfaces."
+  />
+  <meta name="author" content="Harsh Shukla" />
+  <meta name="theme-color" content="#F6F4EF" />
 
-    <meta name="description" content="Harsh Shukla - B.Tech student, Frontend Developer and Cybersecurity Learner." />
+  <!-- Canonical & Open Graph Metadata -->
+  <link rel="canonical" href="https://harsh-shukla-portfolio-tau.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harsh Shukla — Software &amp; Web Developer" />
+  <meta
+    property="og:description"
+    content="Final-year B.Tech student and aspiring software developer focused on frontend engineering, modern web technologies, and practical full-stack projects."
+  />
+  <meta property="og:url" content="https://harsh-shukla-portfolio-tau.vercel.app/" />
+  <meta property="og:image" content="https://harsh-shukla-portfolio-tau.vercel.app/profile.jpg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harsh Shukla — Software &amp; Web Developer" />
+  <meta
+    name="twitter:description"
+    content="Final-year B.Tech student and aspiring software developer showcasing web development and TypeScript projects."
+  />
+  <meta name="twitter:image" content="https://harsh-shukla-portfolio-tau.vercel.app/profile.jpg" />
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="container nav-inner">
+  <!-- NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        Harsh Shukla<span class="brand-dot" aria-hidden="true">.</span>
+      </a>
 
-            <a href="#home" class="logo">
-                HS<span>.</span>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active" aria-current="location">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <!-- RESUME PLACEHOLDER: Once you place your PDF at assets/Harsh-Shukla-Resume.pdf,
+               replace href="#resume" with href="assets/Harsh-Shukla-Resume.pdf" and add download -->
+          <a href="#resume" class="btn btn-nav">
+            <span>Resume</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2.5V10.5M8 10.5L4.5 7M8 10.5L11.5 7M3 13.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">B.TECH FINAL-YEAR STUDENT · ASPIRING SOFTWARE DEVELOPER</p>
+
+          <h1 class="hero-title">Hi, I'm Harsh Shukla.</h1>
+
+          <p class="hero-subtitle">
+            Aspiring Software &amp; Web Developer focused on building clean, responsive, and dependable applications.
+          </p>
+
+          <p class="hero-description">
+            I'm a final-year B.Tech student at United College of Engineering and Research with hands-on training in
+            frontend development and cybersecurity fundamentals. I enjoy translating practical problems into clear
+            interfaces and maintainable code.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View My Work</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          </div>
+
+          <div class="hero-links">
+            <a
+              href="https://github.com/harshshuklaofficial03-cmd"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-social-link"
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
             </a>
 
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </nav>
+            <!-- TODO: Add genuine LinkedIn URL when available:
+            <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" class="inline-social-link">
+              <span>LinkedIn</span>
+            </a>
+            -->
 
-            <button class="menu-btn" id="menuBtn">
-                ☰
-            </button>
-
+            <a href="mailto:harshshuklaofficial03@gmail.com" class="inline-social-link">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6H20C20.55 6 21 6.45 21 7V17C21 17.55 20.55 18 20 18H4C3.45 18 3 17.55 3 17V7C3 6.45 3.45 6 4 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>harshshuklaofficial03@gmail.com</span>
+            </a>
+          </div>
         </div>
-    </header>
 
+        <aside class="hero-portrait-col" aria-label="Profile overview">
+          <figure class="portrait-frame">
+            <div class="portrait-media">
+              <img
+                src="profile.jpg"
+                alt="Portrait of Harsh Shukla"
+                width="1099"
+                height="1431"
+                fetchpriority="high"
+                decoding="async"
+                class="portrait-image"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="status-indicator">
+                <span class="status-dot" aria-hidden="true"></span>
+                Open to internships &amp; entry-level roles
+              </span>
+              <span class="portrait-meta">B.Tech Final Year</span>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
 
-    <!-- HERO -->
-    <main>
+    <!-- ABOUT & EDUCATION -->
+    <section id="about" class="section section-about reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">01 / ABOUT</p>
+          <h2 class="section-title">Grounded in fundamentals, learning by building.</h2>
+        </div>
 
-        <section id="home" class="hero">
+        <div class="about-layout">
+          <div class="about-lead-col">
+            <p class="about-lead">
+              I'm <strong>Harsh Shukla</strong>, a final-year B.Tech student at
+              <strong>United College of Engineering and Research</strong>, preparing for software and web development
+              roles.
+            </p>
 
-            <div class="container hero-grid">
+            <dl class="about-facts">
+              <div class="fact-row">
+                <dt>Focus Areas</dt>
+                <dd>Frontend Development, Web Applications, Problem Solving</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Additional Interest</dt>
+                <dd>Cybersecurity Fundamentals &amp; Secure Web Practices</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Seeking</dt>
+                <dd>Software / Web Development Internships &amp; Fresher Roles</dd>
+              </div>
+            </dl>
+          </div>
 
-                <div class="hero-content">
+          <div class="about-body-col">
+            <p>
+              My interest in software development grew from building responsive interfaces and seeing how structure,
+              typography, and clean logic come together on the web. Over the course of my degree, I've expanded from
+              HTML, CSS, and JavaScript into TypeScript, React Native, Next.js, and MongoDB-backed architectures.
+            </p>
+            <p>
+              Alongside coursework, I completed online summer training in cybersecurity through IBM during my first year
+              and practical frontend development training with Tech Vedhu, a Bangalore-based company, between my second
+              and third years.
+            </p>
+            <p>
+              I value readable code, careful attention to layout and accessibility, and shipping projects that solve
+              concrete problems rather than sitting as unfinished experiments.
+            </p>
 
-                    <p class="eyebrow">
-                        HELLO, I'M
-                    </p>
+            <div class="about-mini-portrait">
+              <img
+                src="profile.jpg"
+                alt="Harsh Shukla headshot"
+                width="1099"
+                height="1431"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <p class="mini-portrait-name">Harsh Shukla</p>
+                <p class="mini-portrait-role">Final-Year B.Tech Student · Web &amp; Software Development</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    <h1>
-                        Harsh <span>Shukla</span>
-                    </h1>
+        <!-- EDUCATION -->
+        <div id="education" class="education-block">
+          <div class="education-header">
+            <p class="section-index">EDUCATION</p>
+            <h3 class="education-heading">Academic Background</h3>
+          </div>
 
-                    <h2>
-                        B.Tech 3rd Year Student
-                        <br>
-                        <span>Frontend Developer</span>
-                    </h2>
-
-                    <p class="hero-description">
-                        I'm a B.Tech student passionate about frontend development,
-                        cybersecurity and building clean, responsive web experiences.
-                        I enjoy learning new technologies and turning ideas into
-                        practical projects.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#projects" class="btn primary">
-                            View Projects ↗
-                        </a>
-
-                        <a href="#contact" class="btn secondary">
-                            Contact Me
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- PROFILE CARD -->
-                <div class="profile-area">
-
-                    <div class="profile-card">
-
-                        <div class="profile-image-wrapper">
-                            <img src="profile.jpg" alt="Harsh Shukla" class="profile-image" />
-                        </div>
-
-                        <div class="availability">
-                            <span></span>
-                            Available for opportunities
-                        </div>
-
-                        <div class="terminal">
-
-                            <div class="terminal-header">
-                                <i></i>
-                                <i></i>
-                                <i></i>
-                                <span>harsh@portfolio</span>
-                            </div>
-
-                            <div class="terminal-body">
-
-                                <p>
-                                    <span class="terminal-symbol">$</span>
-                                    whoami
-                                </p>
-
-                                <p class="green">
-                                    Harsh Shukla
-                                </p>
-
-                                <br>
-
-                                <p>
-                                    <span class="terminal-symbol">$</span>
-                                    education
-                                </p>
-
-                                <p>
-                                    B.Tech · 3rd Year
-                                </p>
-
-                                <br>
-
-                                <p>
-                                    <span class="terminal-symbol">$</span>
-                                    interests
-                                </p>
-
-                                <p>
-                                    Frontend Development
-                                </p>
-
-                                <p>
-                                    Cybersecurity
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+          <div class="education-entry">
+            <div class="education-period">
+              <!-- TODO: Replace with exact batch years, e.g., 2022 – 2026 -->
+              <span>Final Year · Ongoing</span>
             </div>
 
-        </section>
+            <div class="education-details">
+              <h4 class="education-degree">Bachelor of Technology (B.Tech)</h4>
+              <p class="education-school">United College of Engineering and Research</p>
+              <!-- TODO: Add your branch/specialization and CGPA if desired, e.g.:
+              <p class="education-branch">Computer Science &amp; Engineering · CGPA: X.X</p>
+              -->
+              <p class="education-note">
+                Focusing on software development, web technologies, data structures, and foundational security concepts
+                while building independent web and mobile applications.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- SKILLS -->
+    <section id="skills" class="section section-skills reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">02 / SKILLS</p>
+          <h2 class="section-title">Technologies I work with.</h2>
+          <p class="section-subtitle">
+            Core languages, frameworks, and tools used across my coursework, training, and repositories.
+          </p>
+        </div>
 
-        <!-- ABOUT -->
-        <section id="about" class="section">
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3 class="skill-group-title">Frontend Development</h3>
+            <ul class="skill-list">
+              <li>HTML5 &amp; Semantic Markup</li>
+              <li>CSS3 (Grid, Flexbox, Responsive Design)</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Next.js</li>
+              <li>Tailwind CSS</li>
+              <li>React Native (Expo)</li>
+            </ul>
+          </article>
 
-            <div class="container">
+          <article class="skill-group">
+            <h3 class="skill-group-title">Programming Languages</h3>
+            <ul class="skill-list">
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Python</li>
+            </ul>
+          </article>
 
-                <div class="section-title">
+          <article class="skill-group">
+            <h3 class="skill-group-title">Backend &amp; Database</h3>
+            <ul class="skill-list">
+              <li>MongoDB &amp; Mongoose</li>
+              <li>Next.js Route Handlers (REST APIs)</li>
+              <li>Zod Schema Validation</li>
+            </ul>
+          </article>
 
-                    <p class="eyebrow">
-                        01 / ABOUT
-                    </p>
+          <article class="skill-group">
+            <h3 class="skill-group-title">Tools &amp; Fundamentals</h3>
+            <ul class="skill-list">
+              <li>Git &amp; GitHub</li>
+              <li>Turborepo (Monorepo Tooling)</li>
+              <li>Cybersecurity Fundamentals</li>
+              <li>Problem Solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                    <h2>
-                        A little about me.
-                    </h2>
+    <!-- PROJECTS (TASTEFUL DARK CONTRAST SECTION) -->
+    <section id="projects" class="section section-projects reveal">
+      <div class="container">
+        <div class="section-header section-header-dark">
+          <div>
+            <p class="section-index section-index-dark">03 / PROJECTS</p>
+            <h2 class="section-title section-title-dark">Selected work.</h2>
+          </div>
+          <p class="section-subtitle section-subtitle-dark">
+            Practical applications built to learn architecture, UI design, and end-to-end engineering.
+          </p>
+        </div>
 
+        <div class="projects-editorial">
+          <!-- FEATURED PROJECT 01 -->
+          <article class="project-featured">
+            <div class="project-visual-plate" aria-hidden="true">
+              <div class="plate-header">
+                <span class="plate-label">MONOREPO ARCHITECTURE</span>
+                <span class="plate-badge">TypeScript · Turborepo</span>
+              </div>
+              <div class="plate-diagram">
+                <div class="plate-node plate-node-primary">
+                  <span class="node-path">apps/mobile</span>
+                  <span class="node-tech">React Native · Expo</span>
                 </div>
-
-
-                <div class="about-grid">
-
-                    <div class="about-large">
-
-                        <p>
-                            I'm <strong>Harsh Shukla</strong>, a B.Tech 3rd-year student
-                            at <strong>United College of Engineering and Research</strong>.
-                        </p>
-
-                    </div>
-
-                    <div class="about-text">
-
-                        <p>
-                            I'm interested in frontend development, responsive UI,
-                            modern web technologies and cybersecurity.
-                        </p>
-
-                        <p>
-                            My learning journey includes cybersecurity summer training
-                            through IBM during my first year and frontend development
-                            training with Tech Vedhu, a Bangalore-based company.
-                        </p>
-
-                        <p>
-                            I believe in learning by building, experimenting and
-                            continuously improving my skills.
-                        </p>
-
-                    </div>
-
+                <div class="plate-node">
+                  <span class="node-path">apps/supervisor-dashboard</span>
+                  <span class="node-tech">Next.js · Tailwind CSS</span>
                 </div>
-
+                <div class="plate-node">
+                  <span class="node-path">apps/owner-dashboard</span>
+                  <span class="node-tech">Next.js · Analytics</span>
+                </div>
+                <div class="plate-node plate-node-wide">
+                  <span class="node-path">packages/types &amp; validation</span>
+                  <span class="node-tech">Shared TS · Zod · Mongoose API</span>
+                </div>
+              </div>
             </div>
 
-        </section>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">01 / FEATURED</span>
+                <span class="project-domain">FULL-STACK MONOREPO</span>
+              </div>
 
+              <h3 class="project-name">Shree Ram Motors — Workshop Management Platform</h3>
 
-        <!-- EXPERIENCE -->
-        <section id="experience" class="section">
+              <p class="project-summary">
+                A multi-app automotive workshop management system structured as a Turborepo monorepo. Connects a
+                customer-facing React Native mobile app with Next.js supervisor and owner dashboards, sharing
+                TypeScript models and Zod validation schemas backed by MongoDB and Mongoose.
+              </p>
 
-            <div class="container">
+              <ul class="project-tech" aria-label="Technologies used">
+                <li>TypeScript</li>
+                <li>Next.js</li>
+                <li>React Native</li>
+                <li>Expo</li>
+                <li>Tailwind CSS</li>
+                <li>MongoDB</li>
+                <li>Zod</li>
+              </ul>
 
-                <div class="section-title">
-
-                    <p class="eyebrow">
-                        02 / EXPERIENCE
-                    </p>
-
-                    <h2>
-                        My learning journey.
-                    </h2>
-
-                </div>
-
-
-                <div class="timeline">
-
-                    <!-- EXPERIENCE 1 -->
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-dot"></div>
-
-                        <div class="timeline-content">
-
-                            <p class="timeline-date">
-                                BETWEEN 2ND & 3RD YEAR
-                            </p>
-
-                            <h3>
-                                Frontend Development Training
-                            </h3>
-
-                            <h4>
-                                Tech Vedhu · Bangalore-based Company
-                            </h4>
-
-                            <p>
-                                Completed practical training focused on frontend
-                                development, responsive web interfaces and modern
-                                web development practices.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- EXPERIENCE 2 -->
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-dot"></div>
-
-                        <div class="timeline-content">
-
-                            <p class="timeline-date">
-                                1ST YEAR · SUMMER TRAINING
-                            </p>
-
-                            <h3>
-                                Cybersecurity Summer Training
-                            </h3>
-
-                            <h4>
-                                IBM · Online
-                            </h4>
-
-                            <p>
-                                Completed online summer training in cybersecurity
-                                and explored foundational concepts related to
-                                digital security and secure systems.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+              <div class="project-actions">
+                <a
+                  href="https://github.com/harshshuklaofficial03-cmd/SHREE-RAM-MOTORS"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link-primary"
+                >
+                  <span>View on GitHub</span>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
             </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-        <section id="skills" class="section">
-
-            <div class="container">
-
-                <div class="section-title">
-
-                    <p class="eyebrow">
-                        03 / SKILLS
-                    </p>
-
-                    <h2>
-                        Technologies & skills.
-                    </h2>
-
-                </div>
-
-
-                <div class="skills-container">
-
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>JavaScript</span>
-                    <span>Responsive Web Design</span>
-                    <span>Frontend Development</span>
-                    <span>Git & GitHub</span>
-                    <span>Python</span>
-                    <span>Cybersecurity</span>
-                    <span>Web Technologies</span>
-                    <span>Problem Solving</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section projects-section">
-
-            <div class="container">
-
-                <div class="section-title">
-
-                    <p class="eyebrow">
-                        04 / PROJECTS
-                    </p>
-
-                    <h2>
-                        Things I've been building.
-                    </h2>
-
-                    <p class="section-subtitle">
-                        A collection of my development and learning projects.
-                    </p>
-
-                </div>
-
-
-                <div class="projects-grid">
-
-
-                    <!-- PROJECT 1 -->
-
-                    <article class="project-card">
-
-                        <div class="project-top">
-
-                            <span class="project-number">
-                                01
-                            </span>
-
-                            <span class="project-type">
-                                FRONTEND
-                            </span>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>
-                                Personal Portfolio
-                            </h3>
-
-                            <p>
-                                A modern responsive portfolio website designed to
-                                showcase my skills, experience, education and projects.
-                            </p>
-
-                            <div class="tech-stack">
-
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-
-                            </div>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <!-- Yaha apna actual GitHub link daal -->
-                            <a href="#" target="_blank">
-                                GitHub ↗
-                            </a>
-
-                            <!-- Yaha live website ka link daal -->
-                            <a href="#" target="_blank">
-                                Live Demo ↗
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 2 -->
-
-                    <article class="project-card">
-
-                        <div class="project-top">
-
-                            <span class="project-number">
-                                02
-                            </span>
-
-                            <span class="project-type">
-                                WEB DEVELOPMENT
-                            </span>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>
-                                Your Project Name
-                            </h3>
-
-                            <p>
-                                Add your college or personal project here. Describe
-                                what the project does and the problem it solves.
-                            </p>
-
-                            <div class="tech-stack">
-
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-
-                            </div>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="#" target="_blank">
-                                GitHub ↗
-                            </a>
-
-                            <a href="#" target="_blank">
-                                Live Demo ↗
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 3 -->
-
-                    <article class="project-card">
-
-                        <div class="project-top">
-
-                            <span class="project-number">
-                                03
-                            </span>
-
-                            <span class="project-type">
-                                CYBERSECURITY
-                            </span>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <h3>
-                                Cybersecurity Project
-                            </h3>
-
-                            <p>
-                                Add your cybersecurity project, security tool or
-                                learning project here with the technologies you used.
-                            </p>
-
-                            <div class="tech-stack">
-
-                                <span>Security</span>
-                                <span>Python</span>
-                                <span>Web</span>
-
-                            </div>
-
-                        </div>
-
-                        <div class="project-links">
-
-                            <a href="#" target="_blank">
-                                GitHub ↗
-                            </a>
-
-                            <a href="#" target="_blank">
-                                Details ↗
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-        <section id="contact" class="section contact-section">
-
-            <div class="container contact-grid">
-
-                <div>
-
-                    <p class="eyebrow">
-                        05 / CONTACT
-                    </p>
-
-                    <h2>
-                        Let's build something.
-                    </h2>
-
-                    <p class="contact-description">
-                        Have a project, internship opportunity or just want to
-                        connect? Feel free to reach out.
-                    </p>
-
-                </div>
-
-
-                <a href="mailto:HARSHSHUKLAOFFICIAL03@GMAIL.COM" class="email-card">
-
-                    <span>
-                        EMAIL ME
-                    </span>
-
-                    <strong>
-                        HARSHSHUKLAOFFICIAL03@GMAIL.COM
-                    </strong>
-
-                    <b>
-                        ↗
-                    </b>
-
+          </article>
+
+          <!-- SECONDARY ASYMMETRIC GRID -->
+          <div class="projects-subgrid">
+            <!-- PROJECT 02 -->
+            <article class="project-card">
+              <div class="project-meta-row">
+                <span class="project-num">02</span>
+                <span class="project-domain">MOBILE APPLICATION</span>
+              </div>
+
+              <h3 class="project-name">Shree Ram Motors — Customer Portal App</h3>
+
+              <p class="project-summary">
+                Cross-platform mobile application built with Expo SDK 57, React Native, and TypeScript. Implements
+                dual-role Admin and Customer workflows, dynamic UPI QR billing, live vehicle bay tracking, and
+                automated GST invoicing.
+              </p>
+
+              <ul class="project-tech" aria-label="Technologies used">
+                <li>React Native</li>
+                <li>Expo SDK 57</li>
+                <li>TypeScript</li>
+              </ul>
+
+              <div class="project-actions">
+                <a
+                  href="https://github.com/harshshuklaofficial03-cmd/shreeram-motors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link-primary"
+                >
+                  <span>GitHub</span>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article class="project-card">
+              <div class="project-meta-row">
+                <span class="project-num">03</span>
+                <span class="project-domain">FRONTEND &amp; DESIGN</span>
+              </div>
+
+              <h3 class="project-name">Personal Developer Portfolio</h3>
+
+              <p class="project-summary">
+                Responsive personal portfolio engineered with semantic HTML5, modern CSS Grid and Flexbox layouts, and
+                vanilla JavaScript. Built for fast loading, keyboard accessibility, and clear presentation for technical
+                recruiters.
+              </p>
+
+              <ul class="project-tech" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+
+              <div class="project-actions">
+                <a
+                  href="https://harsh-shukla-portfolio-tau.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link-primary"
+                >
+                  <span>View Project</span>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
                 </a>
 
-            </div>
+                <a
+                  href="https://github.com/harshshuklaofficial03-cmd/harsh-shukla-portfolio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link-secondary"
+                >
+                  <span>GitHub</span>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </article>
 
-        </section>
+            <!-- TODO: Uncomment and fill in verified details once Sky Secure is pushed/confirmed:
+            <article class="project-card">
+              <div class="project-meta-row">
+                <span class="project-num">04</span>
+                <span class="project-domain">PROJECT DOMAIN</span>
+              </div>
+              <h3 class="project-name">Sky Secure</h3>
+              <p class="project-summary">Add verified project description here.</p>
+              <ul class="project-tech" aria-label="Technologies used">
+                <li>Tech 1</li>
+                <li>Tech 2</li>
+              </ul>
+              <div class="project-actions">
+                <a href="LIVE_DEMO_URL" target="_blank" rel="noopener noreferrer" class="project-link project-link-primary">View Project</a>
+                <a href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer" class="project-link project-link-secondary">GitHub</a>
+              </div>
+            </article>
+            -->
 
-    </main>
+            <!-- TODO: Uncomment and fill in verified details once Lumos Solar is pushed/confirmed:
+            <article class="project-card">
+              <div class="project-meta-row">
+                <span class="project-num">05</span>
+                <span class="project-domain">PROJECT DOMAIN</span>
+              </div>
+              <h3 class="project-name">Lumos Solar</h3>
+              <p class="project-summary">Add verified project description here.</p>
+              <ul class="project-tech" aria-label="Technologies used">
+                <li>Tech 1</li>
+                <li>Tech 2</li>
+              </ul>
+              <div class="project-actions">
+                <a href="LIVE_DEMO_URL" target="_blank" rel="noopener noreferrer" class="project-link project-link-primary">View Project</a>
+                <a href="GITHUB_REPO_URL" target="_blank" rel="noopener noreferrer" class="project-link project-link-secondary">GitHub</a>
+              </div>
+            </article>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
 
-
-    <!-- FOOTER -->
-    <footer>
-
-        <div class="container footer-inner">
-
-            <span>
-                © 2026 Harsh Shukla
-            </span>
-
-            <span>
-                Built with curiosity & code.
-            </span>
-
+    <!-- MY JOURNEY (TRAINING & LEARNING TIMELINE) -->
+    <section id="experience" class="section section-journey reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-index">04 / MY JOURNEY</p>
+          <h2 class="section-title">Training &amp; development timeline.</h2>
+          <p class="section-subtitle">
+            Academic progression, structured industry training, and hands-on project work.
+          </p>
         </div>
 
-    </footer>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">FINAL YEAR · CURRENT</span>
+              <span class="timeline-org">United College of Engineering and Research</span>
+            </div>
+            <div class="timeline-content">
+              <h3>B.Tech &amp; Full-Stack Project Engineering</h3>
+              <p>
+                Completing final-year undergraduate studies while building end-to-end applications such as the Shree
+                Ram Motors platform with TypeScript, Next.js, React Native, and MongoDB, and preparing for software
+                engineering roles.
+              </p>
+            </div>
+          </li>
 
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">BETWEEN 2ND &amp; 3RD YEAR</span>
+              <span class="timeline-org">Tech Vedhu · Bangalore-based Company</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Frontend Development Training</h3>
+              <p>
+                Completed practical training focused on frontend development, responsive web interfaces, and modern web
+                development workflows.
+              </p>
+            </div>
+          </li>
 
-    <script src="script.js"></script>
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-period">1ST YEAR · SUMMER TRAINING</span>
+              <span class="timeline-org">IBM · Online</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Cybersecurity Summer Training</h3>
+              <p>
+                Completed online summer training in cybersecurity, covering foundational principles of digital security,
+                threat awareness, and building safer systems.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
+    <!-- RESUME -->
+    <section id="resume" class="section section-resume reveal">
+      <div class="container">
+        <div class="resume-band">
+          <div class="resume-copy">
+            <p class="section-index">05 / RESUME</p>
+            <h2 class="resume-title">Curriculum Vitae</h2>
+            <p class="resume-text">
+              Final-year B.Tech candidate seeking software development internships, fresher engineering roles, and
+              campus placement opportunities. Includes academic background, Tech Vedhu &amp; IBM training, and project
+              work.
+            </p>
+          </div>
+
+          <div class="resume-actions">
+            <!-- RESUME PLACEHOLDER:
+                 1. Save your resume PDF at: assets/Harsh-Shukla-Resume.pdf
+                 2. Replace the mailto link below with:
+                    <a href="assets/Harsh-Shukla-Resume.pdf" download class="btn btn-primary">
+                      <span>Download Resume (PDF)</span>
+                    </a>
+            -->
+            <a
+              href="mailto:harshshuklaofficial03@gmail.com?subject=Resume%20Request%20%E2%80%94%20Harsh%20Shukla&amp;body=Hi%20Harsh%2C%0A%0APlease%20share%20a%20copy%20of%20your%20latest%20resume."
+              class="btn btn-primary"
+            >
+              <span>Request Resume via Email</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary">Review Projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-contact reveal">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-index">06 / CONTACT</p>
+          <h2 class="section-title">Let's get in touch.</h2>
+          <p class="contact-lead">
+            Open to software developer internships, fresher roles, and technical discussions. Reach out directly by
+            email or use the form to compose a message in your mail client.
+          </p>
+
+          <div class="contact-channels">
+            <div class="channel-card">
+              <span class="channel-label">DIRECT EMAIL</span>
+              <a href="mailto:harshshuklaofficial03@gmail.com" class="channel-value">
+                harshshuklaofficial03@gmail.com
+              </a>
+              <button
+                type="button"
+                class="copy-email-btn"
+                id="copyEmailBtn"
+                data-email="harshshuklaofficial03@gmail.com"
+              >
+                Copy email
+              </button>
+              <span class="visually-hidden" id="copyStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="channel-card">
+              <span class="channel-label">GITHUB</span>
+              <a
+                href="https://github.com/harshshuklaofficial03-cmd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-value"
+              >
+                github.com/harshshuklaofficial03-cmd
+              </a>
+            </div>
+
+            <!-- TODO: Add LinkedIn channel card when genuine URL is available:
+            <div class="channel-card">
+              <span class="channel-label">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" class="channel-value">
+                linkedin.com/in/your-handle
+              </a>
+            </div>
+            -->
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              autocomplete="name"
+              placeholder="Your name"
+              required
+              minlength="2"
+              aria-describedby="contactNameError"
+            />
+            <p class="field-error" id="contactNameError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              autocomplete="email"
+              placeholder="you@company.com"
+              required
+              aria-describedby="contactEmailError"
+            />
+            <p class="field-error" id="contactEmailError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="contactMessage">Message</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="5"
+              placeholder="Share details about an internship, role, or project..."
+              required
+              minlength="10"
+              aria-describedby="contactMessageHint contactMessageError"
+            ></textarea>
+            <p class="field-hint" id="contactMessageHint">
+              Submitting opens a pre-filled draft in your default email application.
+            </p>
+            <p class="field-error" id="contactMessageError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span>Compose Email</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Harsh Shukla</p>
+        <p class="footer-note">B.Tech Final-Year Student · Aspiring Software Developer</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-meta">
+        <div class="footer-socials">
+          <a href="https://github.com/harshshuklaofficial03-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:harshshuklaofficial03@gmail.com">Email</a>
+          <!-- TODO: Add LinkedIn link here when available -->
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="currentYear">2026</span> Harsh Shukla</p>
+          <a href="#home" class="back-to-top" aria-label="Back to top">
+            <span>Back to top</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M8 13V3M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 
 </html>
