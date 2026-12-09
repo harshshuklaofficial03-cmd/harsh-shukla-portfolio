@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harsh-shukla-portfolio-tau.vercel.app/sitemap.xml

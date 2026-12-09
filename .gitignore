@@ -1,0 +1,15 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Deployment & tooling caches
+.vercel
+node_modules
+*.log

@@ -10,8 +10,6 @@
   const yearEl = document.getElementById("currentYear");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const copyStatus = document.getElementById("copyStatus");
-  const contactForm = document.getElementById("contactForm");
-  const formStatus = document.getElementById("formStatus");
 
   /* ------------------------------------------------------------------------
      Dynamic Copyright Year
@@ -19,17 +17,6 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
-
-  /* ------------------------------------------------------------------------
-     Sticky Header Scroll State
-     ------------------------------------------------------------------------ */
-  const updateHeaderScroll = () => {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 12);
-  };
-
-  updateHeaderScroll();
-  window.addEventListener("scroll", updateHeaderScroll, { passive: true });
 
   /* ------------------------------------------------------------------------
      Mobile Navigation Menu
@@ -42,16 +29,13 @@
       isOpen ? "Close navigation menu" : "Open navigation menu"
     );
     primaryNav.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("menu-open", isOpen);
   };
 
   if (menuToggle && primaryNav) {
     menuToggle.addEventListener("click", () => {
       const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
       setMenuState(!isOpen);
-    });
-
-    primaryNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuState(false));
     });
 
     document.addEventListener("keydown", (event) => {
@@ -75,14 +59,14 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 820) {
+      if (window.innerWidth > 900) {
         setMenuState(false);
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     Active Section Indicator
+     Sticky Header Scroll State & Deterministic Active Section Indicator
      ------------------------------------------------------------------------ */
   const setActiveNav = (sectionId) => {
     navLinks.forEach((link) => {
@@ -97,32 +81,71 @@
     });
   };
 
-  const trackedSectionIds = navLinks
+  const trackedSections = navLinks
     .map((link) => link.getAttribute("href")?.slice(1))
-    .filter(Boolean);
-
-  const trackedSections = trackedSectionIds
+    .filter(Boolean)
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  if ("IntersectionObserver" in window && trackedSections.length > 0) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveNav(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.05, 0.25, 0.5]
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = link.getAttribute("href")?.slice(1);
+      if (targetId) {
+        setActiveNav(targetId);
       }
-    );
+      setMenuState(false);
+    });
+  });
 
-    trackedSections.forEach((section) => navObserver.observe(section));
+  const updateScrollState = () => {
+    if (header) {
+      header.classList.toggle("is-scrolled", window.scrollY > 10);
+    }
+
+    if (trackedSections.length === 0) return;
+
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 24;
+
+    if (atBottom) {
+      setActiveNav(trackedSections[trackedSections.length - 1].id);
+      return;
+    }
+
+    const headerOffset = (header ? header.offsetHeight : 68) + 88;
+    let currentId = trackedSections[0].id;
+
+    for (const section of trackedSections) {
+      if (section.getBoundingClientRect().top <= headerOffset) {
+        currentId = section.id;
+      } else {
+        break;
+      }
+    }
+
+    setActiveNav(currentId);
+  };
+
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 10) {
+    window.requestAnimationFrame(updateScrollState);
+  }
+          scrollTicking = false;
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  if (window.scrollY > 10) {
+    window.requestAnimationFrame(updateScrollState);
   }
 
   /* ------------------------------------------------------------------------
@@ -149,8 +172,8 @@
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px"
+        threshold: 0.06,
+        rootMargin: "0px 0px -24px 0px"
       }
     );
 
@@ -164,21 +187,37 @@
      ------------------------------------------------------------------------ */
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.dataset.email || "harshshuklaofficial03@gmail.com";
-      const originalLabel = "Copy email";
+      const email =
+        copyEmailBtn.dataset.email || "harshshuklaofficial03@gmail.com";
+      const originalLabel = "Copy";
+      let copied = false;
 
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
           await navigator.clipboard.writeText(email);
-        } else {
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
           const tempInput = document.createElement("input");
           tempInput.value = email;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
           document.body.appendChild(tempInput);
           tempInput.select();
-          document.execCommand("copy");
+          copied = document.execCommand("copy");
           document.body.removeChild(tempInput);
+        } catch {
+          copied = false;
         }
+      }
 
+      if (copied) {
         copyEmailBtn.textContent = "Copied";
         if (copyStatus) {
           copyStatus.textContent = "Email address copied to clipboard.";
@@ -187,124 +226,10 @@
         window.setTimeout(() => {
           copyEmailBtn.textContent = originalLabel;
         }, 2200);
-      } catch {
-        if (copyStatus) {
-          copyStatus.textContent =
-            "Unable to copy automatically. Email: " + email;
-        }
+      } else if (copyStatus) {
+        copyStatus.textContent =
+          "Unable to copy automatically. Email: " + email;
       }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Contact Form Validation & Honest Mailto Composition
-     ------------------------------------------------------------------------ */
-  if (contactForm) {
-    const nameInput = document.getElementById("contactName");
-    const emailInput = document.getElementById("contactEmail");
-    const messageInput = document.getElementById("contactMessage");
-
-    const validators = {
-      contactName: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return "Please enter your name.";
-        if (trimmed.length < 2) {
-          return "Name should be at least 2 characters long.";
-        }
-        return "";
-      },
-      contactEmail: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return "Please enter your email address.";
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if (!emailPattern.test(trimmed)) {
-          return "Please enter a valid email address.";
-        }
-        return "";
-      },
-      contactMessage: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return "Please enter a brief message.";
-        if (trimmed.length < 10) {
-          return "Message should be at least 10 characters long.";
-        }
-        return "";
-      }
-    };
-
-    const validateField = (input) => {
-      if (!input) return true;
-      const errorEl = document.getElementById(input.id + "Error");
-      const errorMsg = validators[input.id]
-        ? validators[input.id](input.value)
-        : "";
-
-      if (errorMsg) {
-        input.setAttribute("aria-invalid", "true");
-        if (errorEl) errorEl.textContent = errorMsg;
-        return false;
-      }
-
-      input.removeAttribute("aria-invalid");
-      if (errorEl) errorEl.textContent = "";
-      return true;
-    };
-
-    const setStatus = (type, message) => {
-      if (!formStatus) return;
-      formStatus.className = "form-status is-visible is-" + type;
-      formStatus.textContent = message;
-    };
-
-    [nameInput, emailInput, messageInput].forEach((input) => {
-      if (!input) return;
-
-      input.addEventListener("blur", () => {
-        if (input.value.trim() !== "" || input.hasAttribute("aria-invalid")) {
-          validateField(input);
-        }
-      });
-
-      input.addEventListener("input", () => {
-        if (input.hasAttribute("aria-invalid")) {
-          validateField(input);
-        }
-      });
-    });
-
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const fields = [nameInput, emailInput, messageInput];
-      const invalidFields = fields.filter((field) => !validateField(field));
-
-      if (invalidFields.length > 0) {
-        setStatus(
-          "error",
-          "Please fix the highlighted field(s) before composing your email."
-        );
-        invalidFields[0].focus();
-        return;
-      }
-
-      const senderName = nameInput.value.trim();
-      const senderEmail = emailInput.value.trim();
-      const senderMessage = messageInput.value.trim();
-
-      const subject = encodeURIComponent(
-        `Portfolio Inquiry from ${senderName}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${senderName}\nEmail: ${senderEmail}\n\n${senderMessage}`
-      );
-
-      const mailtoUrl = `mailto:harshshuklaofficial03@gmail.com?subject=${subject}&body=${body}`;
-      window.location.href = mailtoUrl;
-
-      setStatus(
-        "success",
-        "Your default email client should open with a pre-filled draft to harshshuklaofficial03@gmail.com. If you use webmail, you can copy the email address on the left."
-      );
     });
   }
 })();
